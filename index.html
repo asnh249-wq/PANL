@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>پنل مدیریت - فونیکس</title>
+<style>
+  body { font-family: Tahoma, sans-serif; background: #f0f0f0; text-align:center; padding: 50px; }
+  .panel, .login { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.2); display:inline-block; }
+  input { padding: 10px; margin: 10px; border-radius:5px; border:1px solid #ccc; }
+  button { padding: 10px 20px; border:none; border-radius:5px; background:teal; color:white; cursor:pointer; }
+  button:hover { background:darkcyan; }
+</style>
+</head>
+<body>
+
+<div class="login" id="loginDiv">
+  <h2>ورود به پنل مدیریت</h2>
+  <input type="password" id="adminPass" placeholder="رمز عبور">
+  <button onclick="login()">ورود</button>
+</div>
+
+<div class="panel" id="panelDiv" style="display:none;">
+  <h2>پنل مدیریت فونیکس</h2>
+  <input type="text" id="userId" placeholder="ایدی کاربر">
+  <input type="number" id="amount" placeholder="مقدار پول">
+  <button onclick="giveMoney()">اضافه کردن پول</button>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "FGOl";
+
+function login() {
+  const pass = document.getElementById('adminPass').value;
+  if(pass === ADMIN_PASSWORD) {
+    document.getElementById('loginDiv').style.display = 'none';
+    document.getElementById('panelDiv').style.display = 'inline-block';
+  } else {
+    alert("رمز اشتباه است!");
+  }
+}
+
+function giveMoney() {
+  const userId = document.getElementById('userId').value.trim();
+  let amount = parseFloat(document.getElementById('amount').value);
+  
+  if(!userId) return alert("ایدی وارد نشده!");
+  if(isNaN(amount) || amount <= 0) return alert("مقدار پول معتبر نیست!");
+
+  let users = JSON.parse(localStorage.getItem('allUsersMoney')) || {};
+  if(!users[userId]) users[userId] = 0;
+  users[userId] += amount;
+
+  localStorage.setItem('allUsersMoney', JSON.stringify(users));
+  alert(`پول با موفقیت به کاربر ${userId} اضافه شد!\nمقدار جدید: ${users[userId]}`);
+}
+</script>
+
+</body>
+</html>
